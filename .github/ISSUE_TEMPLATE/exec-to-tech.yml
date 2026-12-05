@@ -1,0 +1,41 @@
+name: 経営から技術へ相談する
+description: 経営の方針や目標を、開発チームが設計に使える指示にAIが変換します
+title: "[経営→技術] "
+labels: ["exec-to-tech"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        経営の言葉のまま書いてください。AIが開発チーム向けの指示に変換し、あいまいな点を質問として返します。
+        **公開リポジトリです。社外秘の情報、個人情報、実在の金額は書かないでください。**
+  - type: textarea
+    id: material
+    attributes:
+      label: 伝えたい方針・目標
+      description: 中期計画、予算、方針、決定事項など。
+      placeholder: "例: 来期は主力製品の利益率を3ポイント改善する。"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: なぜそうするのか
+      description: 背景や目的。ここがあると、現場は手段を自分で工夫できます。
+      placeholder: "例: 価格競争が激しく売価を上げられないため"
+  - type: textarea
+    id: priority
+    attributes:
+      label: 優先順位と、捨ててよいもの
+      description: 分かっていれば書いてください。空欄ならAIが確認事項として挙げます。
+      placeholder: "例: 品質基準は変えない。外観の変更は許容する"
+  - type: dropdown
+    id: reader
+    attributes:
+      label: 読み手
+      options:
+        - 開発チーム全体
+        - 設計
+        - 製造・生産技術
+        - ソフトウェア
+        - 指定しない
+      default: 4

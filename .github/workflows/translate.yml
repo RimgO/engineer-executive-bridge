@@ -1,0 +1,38 @@
+name: AI変換
+
+on:
+  issues:
+    types: [opened, reopened]
+  issue_comment:
+    types: [created]
+
+# 相談への返信だけを行う。リポジトリの中身は書き換えない。
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: bridge-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    # プルリクエストとボットの投稿は対象外。コメントは「/」で始まるものだけ。
+    if: >-
+      github.event.issue.pull_request == null &&
+      github.event.sender.type != 'Bot' &&
+      (github.event_name == 'issues' || startsWith(github.event.comment.body, '/'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 相談を変換して返信する
+        run: node scripts/translate.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIDGE_MODEL: ${{ vars.BRIDGE_MODEL }}
+          BRIDGE_ALLOW_PUBLIC: ${{ vars.BRIDGE_ALLOW_PUBLIC }}
