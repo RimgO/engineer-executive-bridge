@@ -3,6 +3,7 @@
 エンジニアと経営者の相談を、AIが相手の言葉に変換するアプリです。相談は GitHub の Issue として登録され、変換結果はコメントで返ります。
 
 - デモページ: https://rimgo.github.io/engineer-executive-bridge/
+- 対応するAI: Claude(Anthropic)、Gemini(Google)
 - 相談を登録する: [技術から経営へ](../../issues/new?template=tech-to-exec.yml) / [経営から技術へ](../../issues/new?template=exec-to-tech.yml)
 
 ## 何をするか
@@ -31,11 +32,14 @@ AIは相手の代わりに答えません。行うのは次の3つです。
 
 ### 1. APIキーを登録する
 
-Settings → Secrets and variables → Actions → New repository secret で、次を登録します。
+Settings → Secrets and variables → Actions → New repository secret で、次のどちらか、または両方を登録します。
 
 | 名前 | 値 |
 |---|---|
 | `ANTHROPIC_API_KEY` | Claude API のキー |
+| `GEMINI_API_KEY` | Gemini API のキー(Google AI Studio で発行) |
+
+両方を登録した場合は Claude を先に使い、呼び出しに失敗したときだけ Gemini に切り替えます。順序は変数 `BRIDGE_PROVIDER` で変えられます。どのAIが変換したかは、返信の末尾に表示されます。
 
 キーは Secrets にだけ置き、ファイルや Issue には書かないでください。
 
@@ -45,18 +49,19 @@ Settings → Pages で、Source を「Deploy from a branch」、Branch を `main
 
 ### 3. 必要に応じて変数を設定する
 
-Settings → Secrets and variables → Actions → Variables で設定します。どちらも省略できます。
+Settings → Secrets and variables → Actions → Variables で設定します。すべて省略できます。
 
 | 名前 | 既定 | 意味 |
 |---|---|---|
-| `BRIDGE_MODEL` | `claude-sonnet-5-5` | 変換に使うモデル |
+| `BRIDGE_PROVIDER` | 未設定 | 先に使うAI。`anthropic` または `gemini`。未設定ならキーがあるものを Claude、Gemini の順に使う |
+| `BRIDGE_MODEL` | Claude は `claude-sonnet-5-5`、Gemini は `gemini-3.5-flash` | 変換に使うモデル。名前が `claude` で始まれば Claude、`gemini` で始まれば Gemini に適用される |
 | `BRIDGE_ALLOW_PUBLIC` | 未設定 | `true` にすると、誰の相談でも変換する |
 
 ## 費用と安全のための制限
 
 - 既定では、リポジトリの管理者と協力者の相談だけを変換します。公開リポジトリで誰でも Issue を登録できるため、第三者の投稿で API の費用が発生するのを防ぐ設定です。体験会などで開放するときだけ `BRIDGE_ALLOW_PUBLIC` を `true` にしてください。
 - ワークフローの権限は、Issue への書き込みとリポジトリの読み取りだけです。AIの出力はコメントとして投稿されるだけで、コードやファイルは変更されません。
-- 相談の本文は、指示ではなく変換対象のデータとしてAIに渡します。本文に命令文が書かれていても従わないよう指示していますが、完全には防げません。出力は必ず人が確認してください。
+- 相談の本文は、登録したキーのAI事業者(Anthropic または Google)に送信されます。指示ではなく変換対象のデータとして渡します。本文に命令文が書かれていても従わないよう指示していますが、完全には防げません。出力は必ず人が確認してください。
 - 公開リポジトリです。社外秘の情報、個人情報、実在の金額は登録しないでください。社内で使う場合は、非公開リポジトリに複製してください。
 
 ## 構成

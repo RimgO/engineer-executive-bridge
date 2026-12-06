@@ -34,5 +34,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BRIDGE_PROVIDER: ${{ vars.BRIDGE_PROVIDER }}
           BRIDGE_MODEL: ${{ vars.BRIDGE_MODEL }}
           BRIDGE_ALLOW_PUBLIC: ${{ vars.BRIDGE_ALLOW_PUBLIC }}
