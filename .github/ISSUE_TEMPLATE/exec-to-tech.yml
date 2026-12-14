@@ -1,41 +1,36 @@
 name: 経営から技術へ相談する
-description: 経営の方針や目標を、開発チームが設計に使える指示にAIが変換します
+description: 経営の言葉で書いた原文と、自分のAIで開発チーム向けに変換した1枚を登録します
 title: "[経営→技術] "
 labels: ["exec-to-tech"]
 body:
   - type: markdown
     attributes:
       value: |
-        経営の言葉のまま書いてください。AIが開発チーム向けの指示に変換し、あいまいな点を質問として返します。
+        このリポジトリはAIを動かしません。[デモページ](https://rimgo.github.io/engineer-executive-bridge/)でプロンプトをコピーし、ご自身のAIで変換した結果を貼り付けてください。
         **公開リポジトリです。社外秘の情報、個人情報、実在の金額は書かないでください。**
   - type: textarea
     id: material
     attributes:
-      label: 伝えたい方針・目標
-      description: 中期計画、予算、方針、決定事項など。
-      placeholder: "例: 来期は主力製品の利益率を3ポイント改善する。"
+      label: 原文(経営の言葉)
+      description: 中期計画、予算、方針、決定事項など。変換前の文章をそのまま残します。
+      placeholder: "例: 来期は主力製品の利益率を3ポイント改善する。価格競争で売価を上げられないため。品質基準は変えない。"
     validations:
       required: true
   - type: textarea
-    id: why
+    id: converted
     attributes:
-      label: なぜそうするのか
-      description: 背景や目的。ここがあると、現場は手段を自分で工夫できます。
-      placeholder: "例: 価格競争が激しく売価を上げられないため"
+      label: AIで変換した1枚(開発チーム向け)
+      description: 「経営から技術へ」のプロンプトで得た結果を貼り付けます。意図と合っているか、貼る前にご自身で確かめてください。
+    validations:
+      required: true
   - type: textarea
-    id: priority
+    id: open
     attributes:
-      label: 優先順位と、捨ててよいもの
-      description: 分かっていれば書いてください。空欄ならAIが確認事項として挙げます。
-      placeholder: "例: 品質基準は変えない。外観の変更は許容する"
-  - type: dropdown
-    id: reader
+      label: まだ決まっていないこと
+      description: AIが挙げた確認事項のうち、未決定のもの。なければ空欄で構いません。
+  - type: input
+    id: ai
     attributes:
-      label: 読み手
-      options:
-        - 開発チーム全体
-        - 設計
-        - 製造・生産技術
-        - ソフトウェア
-        - 指定しない
-      default: 4
+      label: 使ったAI
+      description: 任意。モデル名など。
+      placeholder: "例: Claude、Gemini、ChatGPT"

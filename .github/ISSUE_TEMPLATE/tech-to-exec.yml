@@ -1,40 +1,36 @@
 name: 技術から経営へ相談する
-description: 技術の資料や報告を、経営者が判断できる1枚にAIが変換します
+description: 技術の言葉で書いた原文と、自分のAIで経営向けに変換した1枚を登録します
 title: "[技術→経営] "
 labels: ["tech-to-exec"]
 body:
   - type: markdown
     attributes:
       value: |
-        技術の言葉のまま書いてください。AIが経営向けの1枚に変換し、足りない情報を質問として返します。
+        このリポジトリはAIを動かしません。[デモページ](https://rimgo.github.io/engineer-executive-bridge/)でプロンプトをコピーし、ご自身のAIで変換した結果を貼り付けてください。
         **公開リポジトリです。社外秘の情報、個人情報、実在の金額は書かないでください。**
   - type: textarea
     id: material
     attributes:
-      label: 伝えたい内容
-      description: 仕様、評価結果、不具合報告、提案など。箇条書きや貼り付けで構いません。
+      label: 原文(技術の言葉)
+      description: 仕様、評価結果、不具合報告、提案など。変換前の文章をそのまま残します。
       placeholder: "例: 新しい制御ソフトで応答の遅れを30%短縮できた。実装と評価に12人月かかる。旧機種の一部では動作を確認できていない。"
     validations:
       required: true
   - type: textarea
-    id: ask
+    id: converted
     attributes:
-      label: 経営者に決めてほしいこと
-      description: 分かっていれば書いてください。空欄でも構いません。
-      placeholder: "例: 追加の3か月と2名を認めてほしい"
+      label: AIで変換した1枚(経営向け)
+      description: 「技術から経営へ」のプロンプトで得た結果を貼り付けます。数値と前提は貼る前にご自身で確かめてください。
+    validations:
+      required: true
   - type: textarea
-    id: numbers
+    id: open
     attributes:
-      label: 分かっている数字
-      description: 費用、工数、期限、効果など。AIは書かれていない数字を作りません。
-      placeholder: "例: 12人月、次期モデルの設計凍結は来月末"
-  - type: dropdown
-    id: reader
+      label: まだ答えられていない確認事項
+      description: AIが挙げた確認事項のうち、原文に補えなかったもの。なければ空欄で構いません。
+  - type: input
+    id: ai
     attributes:
-      label: 読み手
-      options:
-        - 経営トップ
-        - 事業責任者
-        - 財務・経営企画
-        - 指定しない
-      default: 3
+      label: 使ったAI
+      description: 任意。モデル名など。
+      placeholder: "例: Claude、Gemini、ChatGPT"

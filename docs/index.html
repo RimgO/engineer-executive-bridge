@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>エンジニアと経営者の対話ブリッジ</title>
-<meta name="description" content="エンジニアと経営者の相談を、AIが相手の言葉に変換するGitHub上のアプリ。相談はIssueとして登録されます。">
+<meta name="description" content="エンジニアと経営者が、自分のAIで相談を相手の言葉に変換するためのプロンプト集。相談はIssueとして登録します。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -49,6 +49,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .tabs button{font:500 13px var(--font-body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
 .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pbox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px}
+.phelp{margin:0 0 4px;font-size:14px}
+.plabel{font-size:12.5px;font-weight:700;color:var(--muted)}
+.pbox textarea{width:100%;font:14px/1.6 var(--font-body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical}
+.pact{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
+.pact span{font-size:13px;color:var(--muted)}
+button.primary{font:700 14px var(--font-body);color:var(--paper);background:var(--ink);border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+.pview summary{cursor:pointer;font-size:13px;color:var(--eng);margin-top:4px}
+.pview pre{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--paper);font:13px/1.65 var(--font-body);white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
+[hidden]{display:none!important}
 .status{font-size:13px;color:var(--muted);margin:0 0 10px}
 .issues{display:grid;gap:12px}
 .issue{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -59,7 +69,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .chip.e{border-color:var(--eng);color:var(--eng)} .chip.x{border-color:var(--exec);color:var(--exec)}
 .thread{border-top:1px solid var(--line);padding:12px 14px;display:grid;gap:10px}
 .msg{border-left:4px solid var(--line);padding:2px 0 2px 12px;min-width:0}
-.msg.e{border-left-color:var(--eng)} .msg.x{border-left-color:var(--exec)} .msg.a{border-left-color:var(--ai);background:var(--paper);border-radius:0 8px 8px 0;padding:8px 12px}
+.msg.e{border-left-color:var(--eng)} .msg.x{border-left-color:var(--exec)} .msg.a{background:var(--paper);border-radius:0 8px 8px 0;padding:8px 12px}
 .msg .by{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
 .msg.e .by{color:var(--eng)} .msg.x .by{color:var(--exec)}
 .md{font-size:14px;line-height:1.7;overflow-wrap:anywhere}
@@ -80,27 +90,48 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-si
 <header>
   <p class="kicker">AIを介した意思疎通の体験</p>
   <h1><span class="e">エンジニア</span>と<span class="x">経営者</span>の対話ブリッジ</h1>
-  <p class="lede">技術の言葉で書いた相談を、AIが経営者の判断に使える1枚へ変換します。逆向きにも変換します。相談はGitHubのIssueとして残り、やり取りの全体を後から読み返せます。</p>
+  <p class="lede">技術の言葉で書いた相談を、経営者の判断に使える1枚へ。経営の方針を、設計に使える指示へ。変換のプロンプトをここでコピーし、ご自身のAIで変換します。相談はGitHubのIssueとして残り、やり取りを後から読み返せます。</p>
   <div class="cta">
-    <a class="e" id="newTech" href="#"><b>技術から経営へ相談する</b><span>仕様、評価結果、不具合、提案を、判断を求める1枚に</span></a>
-    <a class="x" id="newExec" href="#"><b>経営から技術へ相談する</b><span>方針、目標、決定を、設計に使える指示に</span></a>
+    <a class="e" id="newTech" href="#"><b>技術から経営へ相談する</b><span>原文と、変換した1枚をIssueに登録する</span></a>
+    <a class="x" id="newExec" href="#"><b>経営から技術へ相談する</b><span>原文と、変換した1枚をIssueに登録する</span></a>
   </div>
 </header>
 
 <section>
   <h2>体験の流れ</h2>
-  <p class="note">AIは相手の代わりに答えません。書き手の言葉を受け手の言葉に置き換え、足りない情報を書き手に尋ねます。</p>
+  <p class="note">このページはAIを動かしません。プロンプトをコピーして、普段お使いのAIに貼り付けます。AIは相手の代わりに答えず、言葉を置き換え、足りない情報を書き手に尋ねます。</p>
   <ol class="steps">
-    <li style="--c:var(--eng)"><span><b>自分の言葉で相談を書く</b><span>入力書式に沿って、技術の言葉または経営の言葉のまま登録します。</span></span></li>
-    <li><span><b>AIが相手向けの1枚に変換する</b><span>結論の位置、言葉の単位、順序を相手に合わせます。書かれていない数字は作らず、確認事項として返します。</span></span></li>
-    <li style="--c:var(--exec)"><span><b>受け手が返事を書く</b><span>コメントの先頭に <code>/reply</code> を付けると、返事が書き手の言葉に変換されます。</span></span></li>
-    <li><span><b>往復で確かめる</b><span>受け手が <code>/check</code> に続けて自分の理解を書くと、AIが元の相談と照合し、ずれを指摘します。</span></span></li>
+    <li style="--c:var(--eng)"><span><b>自分の言葉で相談を書く</b><span>技術の言葉、または経営の言葉のままで構いません。</span></span></li>
+    <li><span><b>プロンプトをコピーし、自分のAIで変換する</b><span>確認事項が返ってきたら、原文を補ってもう一度変換します。</span></span></li>
+    <li style="--c:var(--exec)"><span><b>原文と変換した1枚をIssueに登録する</b><span>原文を必ず残します。食い違ったときは原文を正とします。</span></span></li>
+    <li><span><b>受け手が返事をし、理解を照合する</b><span>返事は逆向きのプロンプトで変換します。自分の理解を言い直し、照合のプロンプトでずれを確かめます。</span></span></li>
   </ol>
+</section>
+
+<section id="prompt">
+  <h2>プロンプトをコピーする</h2>
+  <p class="note">向きを選び、相談を入力してコピーします。入力した内容はこのページから送信されません。空欄のままコピーして、AIの画面で書き足すこともできます。</p>
+  <div class="tabs" id="pTabs" role="group" aria-label="プロンプトの種類"></div>
+  <div class="pbox">
+    <p class="phelp" id="pHelp"></p>
+    <label class="plabel" for="pCtx" id="pCtxLabel">元の相談(原文)</label>
+    <textarea id="pCtx" rows="5"></textarea>
+    <label class="plabel" for="pMat" id="pMatLabel">変換したい文章</label>
+    <textarea id="pMat" rows="6"></textarea>
+    <div class="pact">
+      <button type="button" class="primary" id="pCopy">プロンプトをコピー</button>
+      <span id="pMsg" aria-live="polite"></span>
+    </div>
+    <details class="pview">
+      <summary>コピーされる全文を見る</summary>
+      <pre id="pText"></pre>
+    </details>
+  </div>
 </section>
 
 <section>
   <h2>相談の実例</h2>
-  <p class="note">見出しを押すとやり取りが開きます。青はエンジニア、朱は経営者、灰色の囲みはAIの返信です。</p>
+  <p class="note">見出しを押すとやり取りが開きます。青はエンジニア、朱は経営者です。灰色の囲みは、本人が自分のAIで変換して添えた文章です。</p>
   <div class="tabs" role="group" aria-label="表示する相談">
     <button type="button" id="tabSample" aria-pressed="true">サンプル</button>
     <button type="button" id="tabLive" aria-pressed="false">登録された相談</button>
@@ -110,17 +141,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-si
 </section>
 
 <section>
-  <h2>コメントで使える指示</h2>
-  <div class="cmds">
-    <div><b><code>/reply 本文</code></b>受け手の返事を、書き手の言葉に変換します。<code>/返信</code> でも同じです。</div>
-    <div><b><code>/check 本文</code></b>受け手が言い直した理解を、元の相談と照合します。<code>/確認</code> でも同じです。</div>
-    <div><b><code>/retry</code></b>相談の本文を直したあと、変換をやり直します。<code>/再変換</code> でも同じです。</div>
-  </div>
-</section>
-
-<section>
-  <h2>AIが守る変換の規則</h2>
-  <p class="note">規則はリポジトリの <code>prompts</code> フォルダに文章で置いてあり、誰でも読んで直せます。</p>
+  <h2>プロンプトに書いてある変換の規則</h2>
+  <p class="note">プロンプトの本文はリポジトリの <code>docs/prompts</code> フォルダに文章で置いてあり、誰でも読んで直せます。</p>
   <div class="rules">
     <div style="--c:var(--exec)"><b>技術から経営へ</b><ol><li>結論と求める判断を先頭に置く</li><li>技術の指標を、顧客への効果・金額・期間・リスクに言い換える</li><li>選択肢を並べ、何もしない場合も示す</li><li>不確かさを、確度と前提で表す</li><li>専門用語を、効果で言い換える</li><li>詳細は原文に残す</li></ol></div>
     <div style="--c:var(--eng)"><b>経営から技術へ</b><ol><li>目的と背景を省かない</li><li>数値目標を、制約に分解する</li><li>優先順位と、捨ててよいものを明示する</li><li>期限と見直しの節目を示す</li><li>未決定のことを未決定と書く</li><li>成功の定義を測れる形にする</li></ol></div>
@@ -129,8 +151,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-si
 </section>
 
 <footer>
-  サンプルは体験を示すために用意した架空の相談で、返信の文面も例として書いたものです。実際のAIの出力は相談ごとに異なります。公開リポジトリのため、社外秘の情報は登録しないでください。<br>
-  <a id="repoLink" href="#">GitHubのリポジトリと設定手順</a> ・ Created by RinK
+  サンプルは体験を示すために用意した架空の相談で、変換後の文面も例として書いたものです。実際の出力は、使うAIと相談の内容によって異なります。AIに入力した内容の扱いは、各自が使うサービスの規約によります。公開リポジトリのため、社外秘の情報は登録しないでください。<br>
+  <a id="repoLink" href="#">GitHubのリポジトリ</a> ・ MIT License ・ Created by RinK
 </footer>
 </div>
 
@@ -169,7 +191,7 @@ function dirOf(title,labels){
 }
 function msgEl(m){
   var d=document.createElement("div");
-  d.className="msg "+(m.kind==="ai"?"a":m.side);
+  d.className="msg "+m.side+(m.assist?" a":"");
   d.innerHTML='<div class="by">'+esc(m.who)+(m.label?" ・ "+esc(m.label):"")+'</div><div class="md">'+md(m.body)+'</div>';
   return d;
 }
@@ -199,7 +221,7 @@ function showSamples(){
   fetch("samples.json").then(function(r){return r.json()}).then(function(list){
     show(list.map(function(s){var sd=sides(s.direction);
       return {it:{title:s.title,direction:s.direction,meta:"サンプル"},load:function(){
-        return Promise.resolve(s.thread.map(function(m){return {who:m.who,kind:m.kind,label:m.label,body:m.body,side:m.kind==="original"?sd.w:sd.r}}))}}}),true);
+        return Promise.resolve(s.thread.map(function(m){return {who:m.who,label:m.label,body:m.body,assist:m.assist,side:sd[m.side]}}))}}}),true);
   },function(){$("status").textContent="サンプルを読み込めませんでした。"});
 }
 /* 登録された相談(GitHubの公開APIから読む。未ログインでは1時間に60回まで) */
@@ -212,11 +234,10 @@ function showLive(){
       var dir=dirOf(i.title,i.labels),sd=sides(dir),w=dir==="tech-to-exec"?"エンジニア":"経営者",r=dir==="tech-to-exec"?"経営者":"エンジニア";
       return {it:{title:i.title,direction:dir,meta:"#"+i.number,url:i.html_url},load:function(){
         return fetch(i.comments_url+"?per_page=100",{headers:{accept:"application/vnd.github+json"}}).then(function(x){if(!x.ok)throw new Error(x.status);return x.json()}).then(function(cs){
-          var msgs=[{who:w+"(@"+i.user.login+")",kind:"original",side:sd.w,body:i.body}];
+          var msgs=[{who:w+"(@"+i.user.login+")",side:sd.w,body:i.body}];
           cs.forEach(function(c){
-            var ai=(c.body||"").indexOf("<!-- bridge:ai -->")>=0;
             var same=c.user.login===i.user.login;
-            msgs.push(ai?{who:"AI",kind:"ai",body:c.body}:{who:(same?w:r)+"(@"+c.user.login+")",kind:"command",side:same?sd.w:sd.r,body:c.body});
+            msgs.push({who:(same?w:r)+"(@"+c.user.login+")",side:same?sd.w:sd.r,body:c.body});
           });
           return msgs;
         })}};
@@ -227,6 +248,51 @@ function showLive(){
     $("status").textContent="GitHubから読み込めませんでした。リポジトリが未公開か、読み込み回数の上限に達した可能性があります。サンプルをご覧ください。";
   });
 }
+/* プロンプトの組み立て。本文は docs/prompts の文章をそのまま読み込む。 */
+var KINDS=[
+ {id:"tech-to-exec",name:"技術から経営へ",file:"tech-to-exec",ctx:false,
+  help:"技術の資料を、経営者が判断できる1枚に変換します。経営者への返事を技術者が書くときもこれを使います。",
+  mat:"変換したい文章(技術の言葉)",ph:"例: 新しい制御ソフトで応答の遅れを30%短縮できた。実装と評価に12人月かかる。旧機種の一部では動作を確認できていない。",
+  ask:"次の資料を変換してください。"},
+ {id:"exec-to-tech",name:"経営から技術へ",file:"exec-to-tech",ctx:false,
+  help:"経営の方針を、開発チームが設計に使える指示に変換します。技術者への返事を経営者が書くときもこれを使います。",
+  mat:"変換したい文章(経営の言葉)",ph:"例: 来期は主力製品の利益率を3ポイント改善する。価格競争で売価を上げられないため。品質基準は変えない。",
+  ask:"次の資料を変換してください。"},
+ {id:"check",name:"理解の照合",file:"check",ctx:true,
+  help:"受け手が自分の言葉で言い直した理解を、元の相談と比べます。ずれと、書き手に確かめることが返ります。",
+  mat:"あなたが言い直した理解",ph:"例: 来期の製品から原価を下げればよい、と理解しました。部品を安いものに切り替える方向で進めます。",
+  ask:"受け手の理解を、元の相談と照合してください。"}
+];
+var cache={},cur=KINDS[0];
+function loadText(name){
+  if(cache[name])return Promise.resolve(cache[name]);
+  return fetch("prompts/"+name+".md").then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(t){cache[name]=t.trim();return cache[name]});
+}
+function build(){
+  return Promise.all([loadText("common"),loadText(cur.file)]).then(function(t){
+    var mat=$("pMat").value.trim()||"(ここに"+cur.mat.replace(/\(.*\)/,"")+"を貼り付ける)";
+    var ctx=$("pCtx").value.trim()||"(ここに元の相談の原文を貼り付ける)";
+    return t[0]+"\n\n"+t[1]+"\n\n"+cur.ask+"\n\n"+(cur.ctx?"<context>\n"+ctx+"\n</context>\n\n":"")+"<material>\n"+mat+"\n</material>\n";
+  });
+}
+function refresh(){build().then(function(t){$("pText").textContent=t},function(){$("pText").textContent="プロンプトを読み込めませんでした。リポジトリの docs/prompts フォルダから直接コピーしてください。"})}
+function pick(k){
+  cur=k;
+  Array.prototype.forEach.call($("pTabs").children,function(b){b.setAttribute("aria-pressed",b.dataset.id===k.id?"true":"false")});
+  $("pHelp").textContent=k.help;$("pMatLabel").textContent=k.mat;$("pMat").placeholder=k.ph;
+  $("pCtx").hidden=!k.ctx;$("pCtxLabel").hidden=!k.ctx;$("pMsg").textContent="";
+  refresh();
+}
+KINDS.forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=k.name;b.dataset.id=k.id;b.addEventListener("click",function(){pick(k)});$("pTabs").appendChild(b)});
+$("pMat").addEventListener("input",refresh);$("pCtx").addEventListener("input",refresh);
+$("pCopy").addEventListener("click",function(){
+  var msg=$("pMsg"),fail=function(){msg.textContent="コピーできませんでした。「コピーされる全文を見る」を開いて、文を選択してコピーしてください。"};
+  build().then(function(t){
+    try{navigator.clipboard.writeText(t).then(function(){msg.textContent="コピーしました。お使いのAIに貼り付けてください。"},fail)}catch(e){fail()}
+  },fail);
+});
+pick(KINDS[0]);
+
 function tab(live){
   $("tabSample").setAttribute("aria-pressed",live?"false":"true");
   $("tabLive").setAttribute("aria-pressed",live?"true":"false");
