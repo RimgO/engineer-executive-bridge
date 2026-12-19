@@ -3,7 +3,7 @@
 エンジニアと経営者が、AIを介して互いの言葉でやり取りするための、プロンプトと相談の置き場です。相談は GitHub の Issue として登録します。
 
 - デモページ(プロンプトのコピーはこちら): https://rimgo.github.io/engineer-executive-bridge/
-- 相談を登録する: [技術から経営へ](../../issues/new?template=tech-to-exec.yml) / [経営から技術へ](../../issues/new?template=exec-to-tech.yml)
+- 相談を登録する: [技術から経営へ](https://github.com/RimgO/engineer-executive-bridge/issues/new?template=tech-to-exec.yml) / [経営から技術へ](https://github.com/RimgO/engineer-executive-bridge/issues/new?template=exec-to-tech.yml)
 
 このリポジトリはAIを動かしません。APIキーの登録も不要です。各自がプロンプトをコピーし、普段使っているAI(Claude、Gemini、ChatGPT など)で変換します。
 
@@ -35,6 +35,8 @@
 ## デモページを公開する
 
 Settings → Pages で、Source を「Deploy from a branch」、Branch を `main` の `/docs` にします。
+
+リポジトリの直下(`/ (root)`)を公開している場合も、直下の `index.html` がデモページ(`docs/`)へ自動で移動させます。
 
 ラベル `tech-to-exec` と `exec-to-tech` を作っておくと、Issue を向きで絞り込めます。作らなくても、件名の先頭で向きを判別します。
 
